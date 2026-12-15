@@ -1,18 +1,23 @@
 import { NavLink } from 'react-router-dom';
 
 const aboutPages = [
+  { name: 'Grade One Goods', path: '/about/grade-one-goods' },
+  { name: 'About Us', path: '/about/about-us' },
   { name: 'Our Story', path: '/about/our-story' },
-  { name: 'Product Standards', path: '/about/product-standards' },
+  { name: 'Our Markets', path: '/about/our-markets' },
   { name: 'Shopping Guide', path: '/about/shopping-guide' },
-  { name: 'Customer Care', path: '/about/customer-care' },
-  { name: 'Our Markets', path: '/about/our-markets' }
+  { name: 'Product Standards', path: '/about/product-standards' },
+  { name: 'Shipping', path: '/about/shipping' },
+  { name: 'Returns', path: '/about/returns' },
+  { name: 'Wholesale & Bulk Sales', path: '/about/wholesale-bulk-sales' },
+  { name: 'Contact Us', path: '/about/contact-us' }
 ];
 
 const AboutSidebar = () => {
   return (
     <aside className="hidden md:block w-64 sticky top-32 h-fit px-6">
       <nav className="space-y-1">
-        <h3 className="text-lg font-light text-foreground mb-6">About</h3>
+        <h3 className="text-lg font-light text-foreground mb-6">Information</h3>
         {aboutPages.map((page) => (
           <NavLink
             key={page.path}

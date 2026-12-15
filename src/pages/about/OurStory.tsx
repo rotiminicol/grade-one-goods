@@ -4,6 +4,7 @@ import PageHeader from "../../components/about/PageHeader";
 import ContentSection from "../../components/about/ContentSection";
 import ImageTextBlock from "../../components/about/ImageTextBlock";
 import AboutSidebar from "../../components/about/AboutSidebar";
+import heroImage from "@/assets/gog-hero.webp";
 
 const OurStory = () => {
   return (
@@ -23,8 +24,8 @@ const OurStory = () => {
           
           <ContentSection>
             <ImageTextBlock
-              image="/founders.png"
-              imageAlt="Template editorial photograph"
+              image={heroImage}
+              imageAlt="Everyday essentials arranged in a warm home setting"
               title="An International Retail Brand"
               content="Grade One Goods is an international e-commerce retail business designed to sell consumer products through its independent online store and established third-party marketplaces. The brand focuses on practical, affordable and frequently purchased consumer goods."
               imagePosition="left"

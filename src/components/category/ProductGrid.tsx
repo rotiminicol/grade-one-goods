@@ -1,246 +1,64 @@
-import { Card, CardContent } from "@/components/ui/card";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import Pagination from "./Pagination";
-import pantheonImage from "@/assets/pantheon.jpg";
-import eclipseImage from "@/assets/eclipse.jpg";
-import haloImage from "@/assets/halo.jpg";
-import obliqueImage from "@/assets/oblique.jpg";
-import lintelImage from "@/assets/lintel.jpg";
-import shadowlineImage from "@/assets/shadowline.jpg";
-import organicEarring from "@/assets/organic-earring.png";
-import linkBracelet from "@/assets/link-bracelet.png";
+import { Check, ShoppingBag } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { demoProducts, formatIllustrativeEUR } from "@/data/products";
+import { useCart } from "@/context/CartContext";
 
-interface Product {
-  id: number;
-  name: string;
-  category: string;
-  price: string;
-  image: string;
-  isNew?: boolean;
-}
+type ProductGridProps = {
+  categorySlug?: string;
+};
 
-// Extended product list for category page
-const products: Product[] = [
-  {
-    id: 1,
-    name: "Pantheon",
-    category: "Earrings",
-    price: "€2,850",
-    image: pantheonImage,
-    isNew: true,
-  },
-  {
-    id: 2,
-    name: "Eclipse",
-    category: "Bracelets",
-    price: "€3,200",
-    image: eclipseImage,
-  },
-  {
-    id: 3,
-    name: "Halo",
-    category: "Earrings",
-    price: "€1,950",
-    image: haloImage,
-    isNew: true,
-  },
-  {
-    id: 4,
-    name: "Oblique",
-    category: "Earrings",
-    price: "€1,650",
-    image: obliqueImage,
-  },
-  {
-    id: 5,
-    name: "Lintel",
-    category: "Earrings",
-    price: "€2,250",
-    image: lintelImage,
-  },
-  {
-    id: 6,
-    name: "Shadowline",
-    category: "Bracelets",
-    price: "€3,950",
-    image: shadowlineImage,
-  },
-  {
-    id: 7,
-    name: "Meridian",
-    category: "Earrings",
-    price: "€2,450",
-    image: pantheonImage,
-  },
-  {
-    id: 8,
-    name: "Vertex",
-    category: "Bracelets",
-    price: "€2,800",
-    image: eclipseImage,
-  },
-  {
-    id: 9,
-    name: "Apex",
-    category: "Earrings",
-    price: "€1,550",
-    image: haloImage,
-  },
-  {
-    id: 10,
-    name: "Zenith",
-    category: "Earrings",
-    price: "€1,850",
-    image: obliqueImage,
-  },
-  {
-    id: 11,
-    name: "Prism",
-    category: "Earrings",
-    price: "€2,050",
-    image: lintelImage,
-  },
-  {
-    id: 12,
-    name: "Radiant",
-    category: "Bracelets",
-    price: "€3,650",
-    image: shadowlineImage,
-  },
-  {
-    id: 13,
-    name: "Stellar",
-    category: "Earrings",
-    price: "€2,150",
-    image: pantheonImage,
-  },
-  {
-    id: 14,
-    name: "Cosmos",
-    category: "Bracelets",
-    price: "€2,950",
-    image: eclipseImage,
-  },
-  {
-    id: 15,
-    name: "Aurora",
-    category: "Earrings",
-    price: "€1,750",
-    image: haloImage,
-  },
-  {
-    id: 16,
-    name: "Nebula",
-    category: "Earrings",
-    price: "€1,850",
-    image: obliqueImage,
-  },
-  {
-    id: 17,
-    name: "Orbit",
-    category: "Earrings",
-    price: "€2,350",
-    image: lintelImage,
-  },
-  {
-    id: 18,
-    name: "Galaxy",
-    category: "Bracelets",
-    price: "€3,450",
-    image: shadowlineImage,
-  },
-  {
-    id: 19,
-    name: "Lunar",
-    category: "Earrings",
-    price: "€2,050",
-    image: pantheonImage,
-  },
-  {
-    id: 20,
-    name: "Solar",
-    category: "Bracelets",
-    price: "€3,150",
-    image: eclipseImage,
-  },
-  {
-    id: 21,
-    name: "Astral",
-    category: "Earrings",
-    price: "€1,650",
-    image: haloImage,
-  },
-  {
-    id: 22,
-    name: "Cosmic",
-    category: "Earrings",
-    price: "€1,950",
-    image: obliqueImage,
-  },
-  {
-    id: 23,
-    name: "Celestial",
-    category: "Earrings",
-    price: "€2,250",
-    image: lintelImage,
-  },
-  {
-    id: 24,
-    name: "Ethereal",
-    category: "Bracelets",
-    price: "€3,750",
-    image: shadowlineImage,
-  },
-];
+const ProductGrid = ({ categorySlug = "shop" }: ProductGridProps) => {
+  const { addItem } = useCart();
+  const [addedProductId, setAddedProductId] = useState<string | null>(null);
+  const products = useMemo(() => {
+    if (categorySlug === "shop" || categorySlug === "deals") return demoProducts;
+    if (categorySlug === "best-sellers") return demoProducts.filter((product) => product.tags.includes("featured"));
+    if (categorySlug === "new-in") return demoProducts.filter((product) => product.tags.includes("new"));
+    return demoProducts.filter((product) => product.categorySlug === categorySlug);
+  }, [categorySlug]);
 
-const ProductGrid = () => {
+  const quickAdd = (productId: string, option: string) => {
+    addItem(productId, option, 1);
+    setAddedProductId(productId);
+    window.setTimeout(() => setAddedProductId((current) => current === productId ? null : current), 1800);
+  };
+
+  if (products.length === 0) {
+    return <p className="py-14 text-center text-sm text-muted-foreground">No illustrative concepts are assigned to this category yet.</p>;
+  }
+
   return (
-    <section className="w-full px-6 mb-16">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-          {products.map((product) => (
-            <Link key={product.id} to={`/product/${product.id}`}>
-              <Card 
-                className="border-none shadow-none bg-transparent group cursor-pointer"
-              >
-                <CardContent className="p-0">
-                  <div className="aspect-square mb-3 overflow-hidden bg-muted/10 relative">
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className="w-full h-full object-cover transition-all duration-300 group-hover:opacity-0"
-                    />
-                    <img
-                      src={product.category === "Earrings" ? organicEarring : linkBracelet}
-                      alt={`${product.name} lifestyle`}
-                      className="absolute inset-0 w-full h-full object-cover transition-all duration-300 opacity-0 group-hover:opacity-100"
-                    />
-                    <div className="absolute inset-0 bg-black/[0.03]"></div>
-                    {product.isNew && (
-                      <div className="absolute top-2 left-2 px-2 py-1 text-xs font-medium text-black">
-                        NEW
-                      </div>
-                    )}
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-sm font-light text-foreground">
-                      {product.category}
-                    </p>
-                    <div className="flex justify-between items-center">
-                      <h3 className="text-sm font-medium text-foreground">
-                        {product.name}
-                      </h3>
-                      <p className="text-sm font-light text-foreground">
-                        {product.price}
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </Link>
-          ))}
+    <section aria-labelledby="demo-products-heading" className="w-full">
+      <div className="mb-5 flex flex-col justify-between gap-2 border-b border-border pb-4 sm:flex-row sm:items-end">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Illustrative frontend demo</p>
+          <h2 id="demo-products-heading" className="mt-1 text-2xl font-medium tracking-[-0.03em]">Sample goods</h2>
         </div>
-      
-      <Pagination />
+        <p className="max-w-xl text-xs leading-5 text-muted-foreground">All concepts and EUR prices are illustrative only—not confirmed products, prices, stock, or availability.</p>
+      </div>
+      <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4">
+        {products.map((product) => (
+          <article key={product.id} className="group min-w-0">
+            <Link to={`/product/${product.id}`} aria-label={`View ${product.name}`} className="block">
+              <div className="relative aspect-square overflow-hidden bg-[#f0eee9]">
+                <img src={product.image} alt={`${product.name}, illustrative concept`} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                <span className="absolute left-2 top-2 bg-white/90 px-2 py-1 text-[9px] font-medium uppercase tracking-[0.12em] text-[#514d45] sm:left-3 sm:top-3">Demo concept</span>
+              </div>
+              <div className="mt-3">
+                <p className="text-xs font-light text-muted-foreground">{product.category}</p>
+                <h3 className="mt-1 text-sm font-medium leading-snug text-foreground">{product.name}</h3>
+                <p className="mt-1 text-xs font-light text-foreground">{formatIllustrativeEUR(product.priceEUR)}</p>
+              </div>
+            </Link>
+            <Button type="button" variant="outline" onClick={() => quickAdd(product.id, product.options[0])} className="mt-3 h-10 w-full justify-center gap-2 rounded-none border-border px-2 text-xs font-normal hover:bg-foreground hover:text-background" aria-label={`Add ${product.name} illustrative option to shopping bag`}>
+              {addedProductId === product.id ? <><Check size={14} /> Added to shopping bag</> : <><ShoppingBag size={14} /> Add to shopping bag</>}
+            </Button>
+            <p className="sr-only" aria-live="polite">{addedProductId === product.id ? `${product.name} added to the shopping bag` : ""}</p>
+          </article>
+        ))}
+      </div>
     </section>
   );
 };

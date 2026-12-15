@@ -36,7 +36,7 @@ const SizeGuide = () => {
             </ContentSection>
           </div>
           <ContentSection title="Before You Order">
-            <p className="text-muted-foreground leading-relaxed">The products, prices, shopping bag and checkout currently come from the template and are shown for preview only. Final Grade One Goods listings and approved payment options will replace them before real orders are accepted.</p>
+            <p className="text-muted-foreground leading-relaxed">This preview does not accept orders. Product selections, prices, payment methods and delivery details will be published only after the launch catalogue and market setup are confirmed.</p>
           </ContentSection>
         </main>
       </div>

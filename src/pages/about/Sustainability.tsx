@@ -26,7 +26,7 @@ const Sustainability = () => {
             </div>
           </ContentSection>
           <ContentSection title="Clear Product Information">
-            <p className="text-muted-foreground leading-relaxed">Each final product listing is intended to include a description, images, specifications, stock availability, shipping information, warranty details and return eligibility. The current products and photos are retained from the template for preview.</p>
+              <p className="text-muted-foreground leading-relaxed">Each final product listing is intended to include a description, images, specifications, stock availability, shipping information, warranty details and return eligibility. Current storefront images are illustrative category photography, not confirmed products or stock.</p>
           </ContentSection>
           <ContentSection title="Safety & Compliance">
             <div className="space-y-6">

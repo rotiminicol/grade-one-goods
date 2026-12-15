@@ -6,22 +6,18 @@ import OneThirdTwoThirdsSection from "../components/content/OneThirdTwoThirdsSec
 import ProductCarousel from "../components/content/ProductCarousel";
 import EditorialSection from "../components/content/EditorialSection";
 
-const Index = () => {
-  return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      
-      <main className="pt-6">
-        <FiftyFiftySection />
-        <ProductCarousel />
-        <LargeHero />
-        <OneThirdTwoThirdsSection />
-        <EditorialSection />
-      </main>
-      
-      <Footer />
-    </div>
-  );
-};
+const Index = () => (
+  <div className="min-h-screen bg-background">
+    <Header />
+    <main className="pt-6">
+      <FiftyFiftySection />
+      <ProductCarousel />
+      <LargeHero />
+      <OneThirdTwoThirdsSection />
+      <EditorialSection />
+    </main>
+    <Footer />
+  </div>
+);
 
 export default Index;

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import gogLogo from "@/assets/grade-one-goods-logo-black.png";
 
 const Footer = () => {
   return (
@@ -6,19 +7,19 @@ const Footer = () => {
       <div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-8">
           <div>
-            <p className="mb-4 text-base font-medium tracking-[0.12em]">GRADE ONE GOODS</p>
+            <img src={gogLogo} alt="Grade One Goods" className="mb-5 h-auto w-32" />
             <p className="text-sm font-light text-foreground/70 leading-relaxed max-w-md mb-6">
               Practical, affordable consumer goods. An international retail vision for everyday life.
             </p>
             <div className="space-y-2 text-sm font-light text-foreground/70">
               <div>
-                <p className="font-normal text-foreground mb-1">Our Markets</p>
+                <p className="font-normal text-foreground mb-1">Focus Markets</p>
                 <p>Nigeria · Europe · United Kingdom · United States</p>
               </div>
               <div>
                 <p className="font-normal text-foreground mb-1 mt-3">Online Store</p>
                 <p>gradeonegoods.com</p>
-                <Link to="/about/customer-care" className="inline-block mt-2 underline underline-offset-4">Customer care & enquiries</Link>
+                <Link to="/about/contact-us" className="inline-block mt-2 underline underline-offset-4">Customer care & enquiries</Link>
               </div>
             </div>
           </div>
@@ -38,16 +39,17 @@ const Footer = () => {
               <ul className="space-y-2">
                 {[
                   ["Shopping Guide", "shopping-guide"], ["Product Standards", "product-standards"],
-                  ["Returns", "customer-care#returns"], ["Shipping", "shopping-guide#shipping"], ["Contact Us", "customer-care"]
+                  ["Returns", "returns"], ["Shipping", "shipping"], ["Contact Us", "contact-us"]
                 ].map(([label, slug]) => <li key={label}><Link to={`/about/${slug}`} className="text-sm font-light text-foreground/70 hover:text-foreground transition-colors">{label}</Link></li>)}
               </ul>
             </div>
             <div>
               <h4 className="text-sm font-normal mb-4">Grade One Goods</h4>
               <ul className="space-y-2">
-                <li><Link to="/about/our-story" className="text-sm font-light text-foreground/70 hover:text-foreground transition-colors">About Us</Link></li>
+                <li><Link to="/about/grade-one-goods" className="text-sm font-light text-foreground/70 hover:text-foreground transition-colors">Grade One Goods</Link></li>
+                <li><Link to="/about/about-us" className="text-sm font-light text-foreground/70 hover:text-foreground transition-colors">About Us</Link></li>
                 <li><Link to="/about/our-markets" className="text-sm font-light text-foreground/70 hover:text-foreground transition-colors">Our Markets</Link></li>
-                <li><Link to="/about/customer-care#bulk-orders" className="text-sm font-light text-foreground/70 hover:text-foreground transition-colors">Wholesale & Bulk Sales</Link></li>
+                <li><Link to="/about/wholesale-bulk-sales" className="text-sm font-light text-foreground/70 hover:text-foreground transition-colors">Wholesale & Bulk Sales</Link></li>
               </ul>
             </div>
           </div>
@@ -56,12 +58,12 @@ const Footer = () => {
       <div className="border-t border-border -mx-6 px-6 pt-2">
         <div className="flex flex-col md:flex-row justify-between items-center">
           <p className="text-sm font-light text-foreground mb-1 md:mb-0">
-            © {new Date().getFullYear()} Grade One Goods. All rights reserved. Template made by{" "}
-            <a href="https://www.liljeros.co" target="_blank" rel="noopener noreferrer" className="hover:text-foreground/70 transition-colors underline">Rickard Liljeros</a>
+            © {new Date().getFullYear()} Grade One Goods. All rights reserved.
           </p>
           <div className="flex space-x-6">
             <Link to="/privacy-policy" className="text-sm font-light text-foreground hover:text-foreground/70 transition-colors">Privacy Policy</Link>
             <Link to="/terms-of-service" className="text-sm font-light text-foreground hover:text-foreground/70 transition-colors">Terms of Service</Link>
+            <button type="button" onClick={() => window.dispatchEvent(new Event("grade-one-goods:open-cookie-settings"))} className="text-sm font-light text-foreground hover:text-foreground/70 transition-colors">Cookie settings</button>
           </div>
         </div>
       </div>
