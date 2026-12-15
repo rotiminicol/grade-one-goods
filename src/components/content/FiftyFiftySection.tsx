@@ -7,7 +7,7 @@ const FiftyFiftySection = () => {
     <section className="w-full mb-16 px-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <Link to="/category/earrings" className="block">
+          <Link to="/category/electronics-and-gadgets" className="block">
             <div className="w-full aspect-square mb-3 overflow-hidden">
               <img 
                 src={earringsCollection} 
@@ -18,16 +18,16 @@ const FiftyFiftySection = () => {
           </Link>
           <div className="">
             <h3 className="text-sm font-normal text-foreground mb-1">
-              Organic Forms
+              Electronics & Gadgets
             </h3>
             <p className="text-sm font-light text-foreground">
-              Nature-inspired pieces with fluid, sculptural details
+              Practical technology and accessories for everyday life
             </p>
           </div>
         </div>
 
         <div>
-          <Link to="/category/bracelets" className="block">
+          <Link to="/category/home-and-kitchen-gadgets" className="block">
             <div className="w-full aspect-square mb-3 overflow-hidden">
               <img 
                 src={linkBracelet} 
@@ -38,10 +38,10 @@ const FiftyFiftySection = () => {
           </Link>
           <div className="">
             <h3 className="text-sm font-normal text-foreground mb-1">
-              Chain Collection
+              Home & Kitchen
             </h3>
             <p className="text-sm font-light text-foreground">
-              Refined links and connections in precious metals
+              Useful essentials that make everyday living easier
             </p>
           </div>
         </div>

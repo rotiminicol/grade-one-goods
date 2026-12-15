@@ -24,6 +24,7 @@ const ProductDetail = () => {
       
       <main className="pt-6">
         <section className="w-full px-6">
+          <p className="text-xs font-light text-muted-foreground mb-6">Template product preview — not part of the final Grade One Goods catalogue.</p>
           {/* Breadcrumb - Show above image on smaller screens */}
           <div className="lg:hidden mb-6">
             <Breadcrumb>

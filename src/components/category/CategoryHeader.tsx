@@ -13,7 +13,7 @@ interface CategoryHeaderProps {
 }
 
 const CategoryHeader = ({ category }: CategoryHeaderProps) => {
-  const capitalizedCategory = category.charAt(0).toUpperCase() + category.slice(1);
+  const capitalizedCategory = category.replace(/-/g, " ").replace(/\b\w/g, letter => letter.toUpperCase());
   
   return (
     <section className="w-full px-6 mb-8">

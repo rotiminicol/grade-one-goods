@@ -134,6 +134,7 @@ const Checkout = () => {
       
       <main className="pt-6 pb-12">
         <div className="max-w-7xl mx-auto px-6">
+          <p className="text-sm font-light text-muted-foreground mb-6">Template checkout preview only. No real payment is taken or order placed. Please do not enter real card details.</p>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             
             {/* Order Summary - First on mobile, last on desktop */}

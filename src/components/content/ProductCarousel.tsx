@@ -70,6 +70,7 @@ const products: Product[] = [
 const ProductCarousel = () => {
   return (
     <section className="w-full mb-16 px-6">
+      <p className="text-xs font-light text-muted-foreground mb-4">Preview collection — template products and prices shown until the Grade One Goods catalogue is ready.</p>
       <Carousel
           opts={{
             align: "start",

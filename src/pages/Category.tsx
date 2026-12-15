@@ -26,6 +26,7 @@ const Category = () => {
           itemCount={24}
         />
         
+        <p className="px-6 mb-6 text-sm font-light text-muted-foreground">Template products are shown for preview only. The Grade One Goods catalogue is being prepared.</p>
         <ProductGrid />
       </main>
       

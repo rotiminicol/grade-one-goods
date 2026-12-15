@@ -83,12 +83,12 @@ const Navigation = () => {
   }, []);
 
   const popularSearches = [
-    "Gold Rings",
-    "Silver Necklaces", 
-    "Pearl Earrings",
-    "Designer Bracelets",
-    "Wedding Rings",
-    "Vintage Collection"
+    "Electronics and Gadgets",
+    "Mobile Phone Accessories",
+    "Home and Kitchen Gadgets",
+    "Travel Accessories",
+    "Portable Power",
+    "Office Essentials"
   ];
   
   const navItems = [
@@ -96,26 +96,29 @@ const Navigation = () => {
       name: "Shop", 
       href: "/category/shop",
       submenuItems: [
-        "Rings",
-        "Necklaces", 
-        "Earrings",
-        "Bracelets",
-        "Watches"
+        "Electronics and Gadgets",
+        "Mobile Phone Accessories",
+        "Computer Accessories",
+        "Home and Kitchen Gadgets",
+        "Lighting and Portable Power",
+        "Personal-Care Accessories",
+        "Travel Accessories",
+        "Student and Office Essentials",
+        "Smart-Home Accessories",
+        "Household Convenience Products"
       ],
       images: [
-        { src: "/rings-collection.png", alt: "Rings Collection", label: "Rings" },
-        { src: "/earrings-collection.png", alt: "Earrings Collection", label: "Earrings" }
+        { src: "/rings-collection.png", alt: "Rings Collection", label: "Electronics & Gadgets" },
+        { src: "/earrings-collection.png", alt: "Earrings Collection", label: "Home & Kitchen" }
       ]
     },
     { 
-      name: "New in", 
-      href: "/category/new-in",
+      name: "Discover", 
+      href: "/category/best-sellers",
       submenuItems: [
-        "This Week's Arrivals",
-        "Spring Collection",
-        "Featured Designers",
-        "Limited Edition",
-        "Pre-Orders"
+        "Best Sellers",
+        "Deals",
+        "New In"
       ],
       images: [
         { src: "/arcus-bracelet.png", alt: "Arcus Bracelet", label: "Arcus Bracelet" },
@@ -127,13 +130,13 @@ const Navigation = () => {
       href: "/about/our-story",
       submenuItems: [
         "Our Story",
-        "Sustainability",
-        "Size Guide",
+        "Product Standards",
+        "Shopping Guide",
         "Customer Care",
-        "Store Locator"
+        "Our Markets"
       ],
       images: [
-        { src: "/founders.png", alt: "Company Founders", label: "Read our story" }
+        { src: "/founders.png", alt: "Template editorial photograph", label: "Read our story" }
       ]
     }
   ];
@@ -188,11 +191,7 @@ const Navigation = () => {
         {/* Center logo */}
         <div className="absolute left-1/2 transform -translate-x-1/2">
           <Link to="/" className="block">
-            <img 
-              src="/LINEA-1.svg" 
-              alt="LINEA" 
-              className="h-6 w-auto"
-            />
+            <span className="block text-sm sm:text-base font-medium tracking-[0.12em] whitespace-nowrap text-foreground">GRADE ONE GOODS</span>
           </Link>
         </div>
 
@@ -250,7 +249,7 @@ const Navigation = () => {
                      ?.submenuItems.map((subItem, index) => (
                       <li key={index}>
                         <Link 
-                          to={activeDropdown === "About" ? `/about/${subItem.toLowerCase().replace(/\s+/g, '-')}` : `/category/${subItem.toLowerCase()}`}
+                          to={activeDropdown === "About" ? `/about/${subItem.toLowerCase().replace(/\s+/g, '-')}` : `/category/${subItem.toLowerCase().replace(/\s+/g, '-')}`}
                           className="text-nav-foreground hover:text-nav-hover transition-colors duration-200 text-sm font-light block py-2"
                         >
                           {subItem}
@@ -268,9 +267,9 @@ const Navigation = () => {
                     // Determine the link destination based on dropdown and image
                     let linkTo = "/";
                     if (activeDropdown === "Shop") {
-                      if (image.label === "Rings") linkTo = "/category/rings";
-                      else if (image.label === "Earrings") linkTo = "/category/earrings";
-                    } else if (activeDropdown === "New in") {
+                      if (image.label === "Electronics & Gadgets") linkTo = "/category/electronics-and-gadgets";
+                      else if (image.label === "Home & Kitchen") linkTo = "/category/home-and-kitchen-gadgets";
+                    } else if (activeDropdown === "Discover") {
                       if (image.label === "Arcus Bracelet") linkTo = "/product/arcus-bracelet";
                       else if (image.label === "Span Bracelet") linkTo = "/product/span-bracelet";
                     } else if (activeDropdown === "About") {
@@ -284,7 +283,7 @@ const Navigation = () => {
                           alt={image.alt}
                           className="w-full h-full object-cover transition-opacity duration-200 group-hover:opacity-90"
                         />
-                        {(activeDropdown === "Shop" || activeDropdown === "New in" || activeDropdown === "About") && (
+                        {(activeDropdown === "Shop" || activeDropdown === "Discover" || activeDropdown === "About") && (
                           <div className="absolute bottom-2 left-2 text-white text-xs font-light flex items-center gap-1">
                             <span>{image.label}</span>
                             <ArrowRight size={12} />
@@ -314,7 +313,7 @@ const Navigation = () => {
                   </svg>
                   <input
                     type="text"
-                    placeholder="Search for jewelry..."
+                    placeholder="Search Grade One Goods..."
                     className="flex-1 bg-transparent text-nav-foreground placeholder:text-nav-foreground/60 outline-none text-lg"
                     autoFocus
                   />
@@ -358,7 +357,7 @@ const Navigation = () => {
                      {item.submenuItems.map((subItem, subIndex) => (
                        <Link
                          key={subIndex}
-                         to={item.name === "About" ? `/about/${subItem.toLowerCase().replace(/\s+/g, '-')}` : `/category/${subItem.toLowerCase()}`}
+                         to={item.name === "About" ? `/about/${subItem.toLowerCase().replace(/\s+/g, '-')}` : `/category/${subItem.toLowerCase().replace(/\s+/g, '-')}`}
                          className="text-nav-foreground/70 hover:text-nav-hover text-sm font-light block py-1"
                          onClick={() => setIsMobileMenuOpen(false)}
                        >

@@ -12,10 +12,10 @@ const LargeHero = () => {
       </div>
       <div className="">
         <h2 className="text-sm font-normal text-foreground mb-1">
-          Modern Heritage
+          Everyday Goods. International Vision.
         </h2>
         <p className="text-sm font-light text-foreground">
-          Contemporary jewelry crafted with timeless elegance
+          Practical, affordable consumer goods — for Nigeria and beyond
         </p>
       </div>
     </section>

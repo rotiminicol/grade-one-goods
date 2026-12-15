@@ -1,89 +1,67 @@
+import { Link } from "react-router-dom";
+
 const Footer = () => {
   return (
-    <footer className="w-full bg-white text-black pt-8 pb-2 px-6 border-t border-[#e5e5e5] mt-48">
-      <div className="">
+    <footer className="w-full bg-background text-foreground pt-8 pb-2 px-6 border-t border-border mt-48">
+      <div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-8">
-          {/* Brand - Left side */}
           <div>
-            <img 
-              src="/Linea_Jewelry_Inc-2.svg" 
-              alt="Linea Jewelry Inc." 
-              className="mb-4 h-6 w-auto"
-            />
-            <p className="text-sm font-light text-black/70 leading-relaxed max-w-md mb-6">
-              Minimalist jewelry crafted for the modern individual
+            <p className="mb-4 text-base font-medium tracking-[0.12em]">GRADE ONE GOODS</p>
+            <p className="text-sm font-light text-foreground/70 leading-relaxed max-w-md mb-6">
+              Practical, affordable consumer goods. An international retail vision for everyday life.
             </p>
-            
-            {/* Contact Information */}
-            <div className="space-y-2 text-sm font-light text-black/70">
+            <div className="space-y-2 text-sm font-light text-foreground/70">
               <div>
-                <p className="font-normal text-black mb-1">Visit Us</p>
-                <p>123 Madison Avenue</p>
-                <p>New York, NY 10016</p>
+                <p className="font-normal text-foreground mb-1">Our Markets</p>
+                <p>Nigeria · Europe · United Kingdom · United States</p>
               </div>
               <div>
-                <p className="font-normal text-black mb-1 mt-3">Contact</p>
-                <p>+1 (212) 555-0123</p>
-                <p>hello@lineajewelry.com</p>
+                <p className="font-normal text-foreground mb-1 mt-3">Online Store</p>
+                <p>gradeonegoods.com</p>
+                <Link to="/about/customer-care" className="inline-block mt-2 underline underline-offset-4">Customer care & enquiries</Link>
               </div>
             </div>
           </div>
-
-          {/* Link lists - Right side */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Shop */}
             <div>
               <h4 className="text-sm font-normal mb-4">Shop</h4>
               <ul className="space-y-2">
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">New In</a></li>
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Rings</a></li>
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Earrings</a></li>
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Bracelets</a></li>
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Necklaces</a></li>
+                {[
+                  ["All Products", "shop"], ["Best Sellers", "best-sellers"], ["Deals", "deals"],
+                  ["Electronics & Gadgets", "electronics-and-gadgets"], ["Home & Kitchen", "home-and-kitchen-gadgets"],
+                  ["Travel Accessories", "travel-accessories"]
+                ].map(([label, slug]) => <li key={slug}><Link to={`/category/${slug}`} className="text-sm font-light text-foreground/70 hover:text-foreground transition-colors">{label}</Link></li>)}
               </ul>
             </div>
-
-            {/* Support */}
             <div>
               <h4 className="text-sm font-normal mb-4">Support</h4>
               <ul className="space-y-2">
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Size Guide</a></li>
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Care Instructions</a></li>
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Returns</a></li>
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Shipping</a></li>
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Contact</a></li>
+                {[
+                  ["Shopping Guide", "shopping-guide"], ["Product Standards", "product-standards"],
+                  ["Returns", "customer-care#returns"], ["Shipping", "shopping-guide#shipping"], ["Contact Us", "customer-care"]
+                ].map(([label, slug]) => <li key={label}><Link to={`/about/${slug}`} className="text-sm font-light text-foreground/70 hover:text-foreground transition-colors">{label}</Link></li>)}
               </ul>
             </div>
-
-            {/* Connect */}
             <div>
-              <h4 className="text-sm font-normal mb-4">Connect</h4>
+              <h4 className="text-sm font-normal mb-4">Grade One Goods</h4>
               <ul className="space-y-2">
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Instagram</a></li>
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Pinterest</a></li>
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Newsletter</a></li>
+                <li><Link to="/about/our-story" className="text-sm font-light text-foreground/70 hover:text-foreground transition-colors">About Us</Link></li>
+                <li><Link to="/about/our-markets" className="text-sm font-light text-foreground/70 hover:text-foreground transition-colors">Our Markets</Link></li>
+                <li><Link to="/about/customer-care#bulk-orders" className="text-sm font-light text-foreground/70 hover:text-foreground transition-colors">Wholesale & Bulk Sales</Link></li>
               </ul>
             </div>
           </div>
         </div>
       </div>
-
-      {/* Bottom section - edge to edge separator */}
-      <div className="border-t border-[#e5e5e5] -mx-6 px-6 pt-2">
+      <div className="border-t border-border -mx-6 px-6 pt-2">
         <div className="flex flex-col md:flex-row justify-between items-center">
-          <p className="text-sm font-light text-black mb-1 md:mb-0">
-            © 2024 Linea. All rights reserved. Template made by{" "}
-            <a href="https://www.liljeros.co" target="_blank" rel="noopener noreferrer" className="hover:text-black/70 transition-colors underline">
-              Rickard Liljeros
-            </a>
+          <p className="text-sm font-light text-foreground mb-1 md:mb-0">
+            © {new Date().getFullYear()} Grade One Goods. All rights reserved. Template made by{" "}
+            <a href="https://www.liljeros.co" target="_blank" rel="noopener noreferrer" className="hover:text-foreground/70 transition-colors underline">Rickard Liljeros</a>
           </p>
           <div className="flex space-x-6">
-            <a href="/privacy-policy" className="text-sm font-light text-black hover:text-black/70 transition-colors">
-              Privacy Policy
-            </a>
-            <a href="/terms-of-service" className="text-sm font-light text-black hover:text-black/70 transition-colors">
-              Terms of Service
-            </a>
+            <Link to="/privacy-policy" className="text-sm font-light text-foreground hover:text-foreground/70 transition-colors">Privacy Policy</Link>
+            <Link to="/terms-of-service" className="text-sm font-light text-foreground hover:text-foreground/70 transition-colors">Terms of Service</Link>
           </div>
         </div>
       </div>

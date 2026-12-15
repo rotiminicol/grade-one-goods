@@ -2,10 +2,10 @@ import { NavLink } from 'react-router-dom';
 
 const aboutPages = [
   { name: 'Our Story', path: '/about/our-story' },
-  { name: 'Sustainability', path: '/about/sustainability' },
-  { name: 'Size Guide', path: '/about/size-guide' },
+  { name: 'Product Standards', path: '/about/product-standards' },
+  { name: 'Shopping Guide', path: '/about/shopping-guide' },
   { name: 'Customer Care', path: '/about/customer-care' },
-  { name: 'Store Locator', path: '/about/store-locator' }
+  { name: 'Our Markets', path: '/about/our-markets' }
 ];
 
 const AboutSidebar = () => {

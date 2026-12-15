@@ -50,6 +50,7 @@ const ShoppingBag = ({ isOpen, onClose, cartItems, updateQuantity, onViewFavorit
         </div>
         
         {/* Content */}
+        <p className="px-6 pt-4 text-xs font-light text-muted-foreground">Template products shown for preview only.</p>
         <div className="flex-1 flex flex-col p-6">
           {/* Mobile favorites toggle - only show on mobile */}
           {onViewFavorites && (
