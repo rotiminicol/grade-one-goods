@@ -1,6 +1,6 @@
 # Current tasks
-- [x] Adapt the storefront brand and editorial copy to Grade One Goods without changing the visual style.
-- [x] Keep template products, prices and photos as requested, and identify them as preview content.
-- [x] Update navigation and information pages using the client brief; omit unsupported contact and operational claims.
-- [x] Verify desktop and mobile presentation and save changes.
-- [ ] Replace preview products and wordmark with client assets when provided (waiting on client).
+- [ ] Extract the supplied black-and-white logo and use it in the header, footer, checkout and browser icon.
+- [ ] Generate consumer-goods concept photography and replace every displayed template image.
+- [ ] Preserve layout and template product names/prices, with clear concept-preview labels.
+- [ ] Verify image loading, gallery, navigation and desktop/mobile presentation; save changes.
+- [ ] Replace preview names/prices with approved client catalogue (waiting on client).
