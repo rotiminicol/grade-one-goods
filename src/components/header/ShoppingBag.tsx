@@ -1,4 +1,5 @@
 import { Minus, Plus, Trash2, X } from "lucide-react";
+import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { formatIllustrativeEUR, getDemoProduct } from "@/data/products";
@@ -20,7 +21,7 @@ const ShoppingBag = ({ isOpen, onClose, onViewFavorites }: ShoppingBagProps) => 
   });
   const subtotal = validLines.reduce((sum, { line, product }) => sum + product.priceEUR * line.quantity, 0);
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-[60]" role="presentation">
       <button type="button" className="absolute inset-0 h-full w-full bg-black/50" onClick={onClose} aria-label="Close shopping bag" />
       <section role="dialog" aria-modal="true" aria-labelledby="shopping-bag-title" className="absolute right-0 top-0 flex h-full max-h-dvh w-full max-w-md flex-col border-l border-border bg-background shadow-xl animate-slide-in-right">
@@ -72,7 +73,8 @@ const ShoppingBag = ({ isOpen, onClose, onViewFavorites }: ShoppingBagProps) => 
           </>
         )}
       </section>
-    </div>
+    </div>,
+    document.body
   );
 };
 
