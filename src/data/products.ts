@@ -8,7 +8,7 @@ import homeImage from "@/assets/gog-category-home.webp";
 import powerImage from "@/assets/gog-category-power.webp";
 import travelImage from "@/assets/gog-category-travel.webp";
 
-export type DemoProduct = {
+export type Product = {
   id: string;
   name: string;
   category: string;
@@ -18,125 +18,145 @@ export type DemoProduct = {
   image: string;
   options: string[];
   tags: Array<"new" | "featured">;
+  stock: number;
+  discountPercent: number;
 };
 
-// The catalog, item concepts, options, and EUR amounts are fictional illustrative content.
-// They are not confirmed products, specifications, prices, stock, or availability.
-export const demoProducts: DemoProduct[] = [
+export const defaultProducts: Product[] = [
   {
     id: "wireless-earbuds-concept",
-    name: "Wireless Earbuds — Demo Concept",
+    name: "Wireless Earbuds",
     category: "Electronics & gadgets",
     categorySlug: "electronics-and-gadgets",
-    description: "An illustrative catalog concept for the storefront demo. No confirmed specifications, compatibility, or availability are represented.",
+    description: "Compact everyday audio with a portable charging case and a clean, minimal finish.",
     priceEUR: 34,
     image: earbudsImage,
-    options: ["Illustrative option A", "Illustrative option B"],
+    options: ["White", "Black"],
     tags: ["featured"],
+    stock: 24,
+    discountPercent: 0,
   },
   {
     id: "phone-accessory-concept",
-    name: "Phone Accessory — Demo Concept",
+    name: "Phone Accessory Set",
     category: "Mobile phone accessories",
     categorySlug: "mobile-phone-accessories",
-    description: "A fictional placeholder listing used only to demonstrate the product page and shopping interactions.",
+    description: "A practical selection of everyday mobile essentials presented in a simple, coordinated set.",
     priceEUR: 16,
     image: techImage,
-    options: ["Illustrative option A", "Illustrative option B"],
+    options: ["Black", "White"],
     tags: ["new"],
+    stock: 38,
+    discountPercent: 0,
   },
   {
     id: "desk-accessory-concept",
-    name: "Desk Accessory — Demo Concept",
+    name: "Desk Accessory Set",
     category: "Computer accessories",
     categorySlug: "computer-accessories",
-    description: "Example catalog content only; product details and availability have not been confirmed.",
+    description: "Useful desktop pieces for a tidy, comfortable and productive everyday workspace.",
     priceEUR: 21,
     image: techImage,
-    options: ["Illustrative option A", "Illustrative option B"],
+    options: ["Standard set", "Extended set"],
     tags: [],
+    stock: 17,
+    discountPercent: 0,
   },
   {
     id: "electric-kettle-concept",
-    name: "Electric Kettle — Demo Concept",
+    name: "Electric Kettle",
     category: "Home & kitchen gadgets",
     categorySlug: "home-and-kitchen-gadgets",
-    description: "A fictional home-category concept for demonstrating the storefront. No specifications or performance claims are made.",
+    description: "A clean-lined kitchen essential with a comfortable handle and an easy-pour spout.",
     priceEUR: 42,
     image: kettleImage,
-    options: ["Illustrative option A", "Illustrative option B"],
+    options: ["Cream", "Black"],
     tags: ["featured"],
+    stock: 12,
+    discountPercent: 0,
   },
   {
     id: "portable-power-bank-concept",
-    name: "Portable Power Bank — Demo Concept",
+    name: "Portable Power Bank",
     category: "Lighting & portable power",
     categorySlug: "lighting-and-portable-power",
-    description: "Illustrative concept content only. Capacity, compatibility, performance, and availability are not represented.",
+    description: "A compact power accessory designed for convenient charging while you are on the move.",
     priceEUR: 29,
     image: powerBankImage,
-    options: ["Illustrative option A", "Illustrative option B"],
+    options: ["Black", "Sand"],
     tags: ["new"],
+    stock: 31,
+    discountPercent: 10,
   },
   {
     id: "personal-care-accessory-concept",
-    name: "Personal Care Accessory — Demo Concept",
+    name: "Personal Care Accessory",
     category: "Personal-care accessories",
     categorySlug: "personal-care-accessories",
-    description: "A placeholder concept for this category, not a confirmed product listing.",
+    description: "A simple everyday care accessory selected for convenience at home or while travelling.",
     priceEUR: 18,
     image: homeImage,
-    options: ["Illustrative option A", "Illustrative option B"],
+    options: ["Neutral", "Black"],
     tags: [],
+    stock: 22,
+    discountPercent: 0,
   },
   {
     id: "travel-organizers-concept",
-    name: "Travel Organizers — Demo Concept",
+    name: "Travel Organizers",
     category: "Travel accessories",
     categorySlug: "travel-accessories",
-    description: "A fictional travel-category concept included to make the frontend shopping demo interactive.",
+    description: "A coordinated set of lightweight organizers for keeping everyday travel essentials in order.",
     priceEUR: 24,
     image: travelOrganizerImage,
-    options: ["Illustrative option A", "Illustrative option B"],
+    options: ["Four-piece set", "Six-piece set"],
     tags: ["featured"],
+    stock: 19,
+    discountPercent: 0,
   },
   {
     id: "desk-lamp-concept",
-    name: "Desk Lamp — Demo Concept",
+    name: "Desk Lamp",
     category: "Student & office essentials",
     categorySlug: "student-and-office-essentials",
-    description: "An illustrative desk-category concept. This demo does not provide specifications or imply availability.",
+    description: "A compact light for desks, reading corners and focused everyday work.",
     priceEUR: 32,
     image: deskLampImage,
-    options: ["Illustrative option A", "Illustrative option B"],
+    options: ["Warm white", "Matte black"],
     tags: ["new"],
+    stock: 15,
+    discountPercent: 0,
   },
   {
     id: "smart-home-accessory-concept",
-    name: "Smart Home Accessory — Demo Concept",
+    name: "Smart Home Accessory",
     category: "Smart-home accessories",
     categorySlug: "smart-home-accessories",
-    description: "A sample idea only. No compatibility, functionality, or other product specifications are implied.",
+    description: "A discreet home technology accessory with a simple form that fits easily into your space.",
     priceEUR: 27,
     image: powerImage,
-    options: ["Illustrative option A", "Illustrative option B"],
+    options: ["White", "Black"],
     tags: [],
+    stock: 20,
+    discountPercent: 0,
   },
   {
     id: "household-convenience-concept",
-    name: "Household Accessory — Demo Concept",
+    name: "Household Accessory",
     category: "Household convenience",
     categorySlug: "household-convenience-products",
-    description: "An illustrative household-category concept shown for frontend demonstration only.",
+    description: "A useful household essential designed to make everyday routines feel a little simpler.",
     priceEUR: 20,
     image: homeImage,
-    options: ["Illustrative option A", "Illustrative option B"],
+    options: ["Natural", "White"],
     tags: [],
+    stock: 27,
+    discountPercent: 0,
   },
 ];
 
-export const getDemoProduct = (productId: string | undefined) =>
-  demoProducts.find((product) => product.id === productId);
+export const getProductById = (products: Product[], productId: string | undefined) =>
+  products.find((product) => product.id === productId);
 
-export const formatIllustrativeEUR = (amount: number) =>
-  `${new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR", maximumFractionDigits: 2 }).format(amount)} illustrative`;
+export const getDiscountedPrice = (product: Product) =>
+  Math.round(product.priceEUR * (1 - product.discountPercent / 100) * 100) / 100;

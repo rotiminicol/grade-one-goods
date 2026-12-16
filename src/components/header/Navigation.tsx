@@ -1,8 +1,11 @@
-import { ArrowRight, X } from "lucide-react";
-import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { ArrowRight, Heart, Search, ShoppingBag as ShoppingBagIcon, UserRound, X } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import ShoppingBag from "./ShoppingBag";
+import FavoritesPanel from "./FavoritesPanel";
+import CurrencySelector from "./CurrencySelector";
 import { useCart } from "@/context/CartContext";
+import { useStore } from "@/context/StoreContext";
 import techImage from "@/assets/gog-category-tech.webp";
 import homeImage from "@/assets/gog-category-home.webp";
 import powerImage from "@/assets/gog-category-power.webp";
@@ -42,363 +45,160 @@ const categoryPagePaths: Record<string, string> = {
 const getSubmenuHref = (section: string, label: string) =>
   section === "About Us" ? aboutPagePaths[label] ?? "/about/about-us" : `/category/${categoryPagePaths[label] ?? "shop"}`;
 
+const navItems = [
+  {
+    name: "Shop",
+    href: "/category/shop",
+    submenuItems: ["Electronics and Gadgets", "Mobile Phone Accessories", "Computer Accessories", "Home and Kitchen Gadgets", "Lighting and Portable Power", "Personal-Care Accessories", "Travel Accessories", "Student and Office Essentials", "Smart-Home Accessories", "Household Convenience Products"],
+    images: [
+      { src: techImage, alt: "Electronics and mobile accessories", label: "Electronics & Gadgets", href: "/category/electronics-and-gadgets" },
+      { src: homeImage, alt: "Useful home and kitchen gadgets", label: "Home & Kitchen", href: "/category/home-and-kitchen-gadgets" },
+    ],
+  },
+  {
+    name: "Best Sellers",
+    href: "/category/best-sellers",
+    submenuItems: ["Best Sellers", "Deals", "New In"],
+    images: [
+      { src: powerImage, alt: "Portable lighting and power essentials", label: "Portable power", href: "/category/lighting-and-portable-power" },
+      { src: travelImage, alt: "Travel and everyday essentials", label: "Travel essentials", href: "/category/travel-accessories" },
+    ],
+  },
+  {
+    name: "About Us",
+    href: "/about/about-us",
+    submenuItems: ["Grade One Goods", "About Us", "Our Story", "Product Standards", "Shopping Guide", "Shipping", "Returns", "Contact Us", "Our Markets", "Wholesale & Bulk Sales"],
+    images: [{ src: heroImage, alt: "A considered mix of everyday consumer goods", label: "Read our story", href: "/about/our-story" }],
+  },
+];
+
+const popularSearches = ["Earbuds", "Phone accessories", "Home", "Travel", "Power", "Desk"];
+
 const Navigation = () => {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [offCanvasType, setOffCanvasType] = useState<'favorites' | null>(null);
+  const [isFavoritesOpen, setIsFavoritesOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isShoppingBagOpen, setIsShoppingBagOpen] = useState(false);
-
+  const [query, setQuery] = useState("");
+  const navigate = useNavigate();
   const { itemCount } = useCart();
+  const { currentUser, text } = useStore();
 
-  // Preload dropdown images for faster display
   useEffect(() => {
-    const imagesToPreload = [techImage, homeImage, powerImage, travelImage, heroImage];
-
-    imagesToPreload.forEach(src => {
-      const img = new Image();
-      img.src = src;
-    });
+    [techImage, homeImage, powerImage, travelImage, heroImage].forEach((src) => { const image = new Image(); image.src = src; });
   }, []);
 
-  const popularSearches = [
-    "Electronics and Gadgets",
-    "Mobile Phone Accessories",
-    "Home and Kitchen Gadgets",
-    "Travel Accessories",
-    "Portable Power",
-    "Office Essentials"
-  ];
+  const runSearch = (value: string) => {
+    const normalized = value.trim();
+    if (!normalized) return;
+    navigate(`/search?q=${encodeURIComponent(normalized)}`);
+    setQuery(normalized);
+    setIsSearchOpen(false);
+    setIsMobileMenuOpen(false);
+  };
 
-  const navItems = [
-    {
-      name: "Shop",
-      href: "/category/shop",
-      submenuItems: [
-        "Electronics and Gadgets",
-        "Mobile Phone Accessories",
-        "Computer Accessories",
-        "Home and Kitchen Gadgets",
-        "Lighting and Portable Power",
-        "Personal-Care Accessories",
-        "Travel Accessories",
-        "Student and Office Essentials",
-        "Smart-Home Accessories",
-        "Household Convenience Products"
-      ],
-      images: [
-        { src: techImage, alt: "Electronics and mobile accessories", label: "Electronics & Gadgets" },
-        { src: homeImage, alt: "Useful home and kitchen gadgets", label: "Home & Kitchen" }
-      ]
-    },
-    {
-      name: "Best Sellers",
-      href: "/category/best-sellers",
-      submenuItems: [
-        "Best Sellers",
-        "Deals",
-        "New In"
-      ],
-      images: [
-        { src: powerImage, alt: "Portable lighting and power essentials", label: "Portable power" },
-        { src: travelImage, alt: "Travel and everyday essentials", label: "Travel essentials" }
-      ]
-    },
-    {
-      name: "About Us",
-      href: "/about/about-us",
-      submenuItems: [
-        "Grade One Goods",
-        "About Us",
-        "Our Story",
-        "Product Standards",
-        "Shopping Guide",
-        "Shipping",
-        "Returns",
-        "Contact Us",
-        "Our Markets",
-        "Wholesale & Bulk Sales"
-      ],
-      images: [
-        { src: heroImage, alt: "A considered mix of everyday consumer goods", label: "Read our story" }
-      ]
-    }
-  ];
+  const submitSearch = (event: FormEvent) => {
+    event.preventDefault();
+    runSearch(query);
+  };
 
   return (
-    <nav
-      className="relative"
-      style={{
-        backgroundColor: 'rgba(255, 255, 255, 0.9)',
-        backdropFilter: 'blur(10px)'
-      }}
-    >
-      <div className="flex items-center justify-between h-16 px-6">
-        {/* Mobile hamburger button */}
-        <button
-          className="lg:hidden p-2 mt-0.5 text-nav-foreground hover:text-nav-hover transition-colors duration-200"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle menu"
-        >
-          <div className="w-5 h-5 relative">
-            <span className={`absolute block w-5 h-px bg-current transform transition-all duration-300 ${
-              isMobileMenuOpen ? 'rotate-45 top-2.5' : 'top-1.5'
-            }`}></span>
-            <span className={`absolute block w-5 h-px bg-current transform transition-all duration-300 top-2.5 ${
-              isMobileMenuOpen ? 'opacity-0' : 'opacity-100'
-            }`}></span>
-            <span className={`absolute block w-5 h-px bg-current transform transition-all duration-300 ${
-              isMobileMenuOpen ? '-rotate-45 top-2.5' : 'top-3.5'
-            }`}></span>
+    <nav className="relative bg-white/90 backdrop-blur-[10px]">
+      <div className="flex h-16 items-center justify-between px-3 sm:px-6">
+        <button className="p-2 text-nav-foreground transition-colors hover:text-nav-hover lg:hidden" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} aria-label="Toggle menu">
+          <div className="relative h-5 w-5">
+            <span className={`absolute block h-px w-5 bg-current transition-all duration-300 ${isMobileMenuOpen ? "top-2.5 rotate-45" : "top-1.5"}`} />
+            <span className={`absolute top-2.5 block h-px w-5 bg-current transition-all duration-300 ${isMobileMenuOpen ? "opacity-0" : "opacity-100"}`} />
+            <span className={`absolute block h-px w-5 bg-current transition-all duration-300 ${isMobileMenuOpen ? "top-2.5 -rotate-45" : "top-3.5"}`} />
           </div>
         </button>
 
-        {/* Left navigation - Hidden on tablets and mobile */}
-        <div className="hidden lg:flex space-x-8">
+        <div className="hidden space-x-8 lg:flex">
           {navItems.map((item) => (
-            <div
-              key={item.name}
-              className="relative"
-              onMouseEnter={() => setActiveDropdown(item.name)}
-              onMouseLeave={() => setActiveDropdown(null)}
-            >
-              <Link
-                to={item.href}
-                className="text-nav-foreground hover:text-nav-hover transition-colors duration-200 text-sm font-light py-6 block"
-              >
-                {item.name}
-              </Link>
+            <div key={item.name} className="relative" onMouseEnter={() => setActiveDropdown(item.name)} onMouseLeave={() => setActiveDropdown(null)}>
+              <Link to={item.href} className="block py-6 text-sm font-light text-nav-foreground transition-colors hover:text-nav-hover">{text(`nav.${item.name}`, item.name)}</Link>
             </div>
           ))}
         </div>
 
-        {/* Center logo */}
-        <div className="absolute left-1/2 transform -translate-x-1/2">
+        <div className="absolute left-1/2 -translate-x-1/2">
           <Link to="/" className="flex items-center gap-1.5 sm:gap-2" aria-label="Grade One Goods home">
             <img src={gogLogoMark} alt="" className="h-9 w-9 object-contain sm:h-10 sm:w-10" />
-            <span className="block text-[11px] font-medium tracking-[0.08em] whitespace-nowrap text-foreground sm:text-base">GRADE ONE GOODS</span>
+            <span className="block whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-foreground sm:text-base">{text("brand.name", "GRADE ONE GOODS")}</span>
           </Link>
         </div>
 
-        {/* Right icons */}
-        <div className="flex items-center space-x-2">
-          <button
-            className="p-2 text-nav-foreground hover:text-nav-hover transition-colors duration-200"
-            aria-label="Search"
-            onClick={() => setIsSearchOpen(!isSearchOpen)}
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-5 h-5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-            </svg>
-          </button>
-          <button
-            className="hidden lg:block p-2 text-nav-foreground hover:text-nav-hover transition-colors duration-200"
-            aria-label="Favorites"
-            onClick={() => setOffCanvasType('favorites')}
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-5 h-5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
-            </svg>
-          </button>
-          <button
-            className="p-2 text-nav-foreground hover:text-nav-hover transition-colors duration-200 relative"
-            aria-label="Shopping bag"
-            onClick={() => setIsShoppingBagOpen(true)}
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-5 h-5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
-            </svg>
-            {itemCount > 0 && (
-              <span className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-[30%] text-[0.5rem] font-semibold text-black pointer-events-none">
-                {itemCount}
-              </span>
-            )}
+        <div className="flex items-center gap-0 sm:gap-1">
+          <CurrencySelector className="hidden md:inline-flex" />
+          <button className="p-2 text-nav-foreground hover:text-nav-hover" aria-label="Search" onClick={() => setIsSearchOpen(!isSearchOpen)}><Search className="h-5 w-5" strokeWidth={1.5} /></button>
+          <button className="hidden p-2 text-nav-foreground hover:text-nav-hover lg:block" aria-label="Favorites" onClick={() => setIsFavoritesOpen(true)}><Heart className="h-5 w-5" strokeWidth={1.5} /></button>
+          <Link to="/account" className="p-2 text-nav-foreground hover:text-nav-hover" aria-label={currentUser ? "Your account" : "Sign in or create account"}><UserRound className="h-5 w-5" strokeWidth={1.5} /></Link>
+          <button className="relative p-2 text-nav-foreground hover:text-nav-hover" aria-label="Shopping bag" onClick={() => setIsShoppingBagOpen(true)}>
+            <ShoppingBagIcon className="h-5 w-5" strokeWidth={1.5} />
+            {itemCount > 0 && <span className="absolute right-0 top-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-foreground px-1 text-[9px] font-semibold text-background">{itemCount}</span>}
           </button>
         </div>
       </div>
 
-      {/* Full width dropdown */}
       {activeDropdown && (
-        <div
-          className="absolute top-full left-0 right-0 bg-nav border-b border-border z-50"
-          onMouseEnter={() => setActiveDropdown(activeDropdown)}
-          onMouseLeave={() => setActiveDropdown(null)}
-        >
+        <div className="absolute left-0 right-0 top-full z-50 border-b border-border bg-nav" onMouseEnter={() => setActiveDropdown(activeDropdown)} onMouseLeave={() => setActiveDropdown(null)}>
           <div className="px-6 py-8">
-            <div className="flex justify-between w-full">
-              {/* Left side - Menu items */}
-              <div className="flex-1">
-                <ul className="space-y-2">
-                   {navItems
-                     .find(item => item.name === activeDropdown)
-                     ?.submenuItems.map((subItem, index) => (
-                      <li key={index}>
-                        <Link
-                          to={getSubmenuHref(activeDropdown, subItem)}
-                          className="text-nav-foreground hover:text-nav-hover transition-colors duration-200 text-sm font-light block py-2"
-                        >
-                          {subItem}
-                        </Link>
-                      </li>
-                   ))}
-                </ul>
-              </div>
-
-              {/* Right side - Images */}
+            <div className="flex w-full justify-between">
+              <div className="flex-1"><ul className="space-y-2">
+                {navItems.find((item) => item.name === activeDropdown)?.submenuItems.map((subItem) => (
+                  <li key={subItem}><Link to={getSubmenuHref(activeDropdown, subItem)} onClick={() => setActiveDropdown(null)} className="block py-2 text-sm font-light text-nav-foreground hover:text-nav-hover">{subItem}</Link></li>
+                ))}
+              </ul></div>
               <div className="flex space-x-6">
-                {navItems
-                  .find(item => item.name === activeDropdown)
-                  ?.images.map((image, index) => {
-                    // Determine the link destination based on dropdown and image
-                    let linkTo = "/";
-                    if (activeDropdown === "Shop") {
-                      if (image.label === "Electronics & Gadgets") linkTo = "/category/electronics-and-gadgets";
-                      else if (image.label === "Home & Kitchen") linkTo = "/category/home-and-kitchen-gadgets";
-                    } else if (activeDropdown === "Best Sellers") {
-                      if (image.label === "Portable power") linkTo = "/category/lighting-and-portable-power";
-                      else if (image.label === "Travel essentials") linkTo = "/category/travel-accessories";
-                    } else if (activeDropdown === "About Us") {
-                      linkTo = "/about/our-story";
-                    }
-
-                    return (
-                      <Link key={index} to={linkTo} className="w-[400px] h-[280px] cursor-pointer group relative overflow-hidden block">
-                        <img
-                          src={image.src}
-                          alt={image.alt}
-                          className="w-full h-full object-cover transition-opacity duration-200 group-hover:opacity-90"
-                        />
-                        {(activeDropdown === "Shop" || activeDropdown === "Best Sellers" || activeDropdown === "About Us") && (
-                          <div className="absolute bottom-2 left-2 text-white text-xs font-light flex items-center gap-1">
-                            <span>{image.label}</span>
-                            <ArrowRight size={12} />
-                          </div>
-                        )}
-                      </Link>
-                    );
-                  })}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Search overlay */}
-      {isSearchOpen && (
-        <div
-          className="absolute top-full left-0 right-0 bg-nav border-b border-border z-50"
-        >
-          <div className="px-6 py-8">
-            <div className="max-w-2xl mx-auto">
-              {/* Search input */}
-              <div className="relative mb-8">
-                <div className="flex items-center border-b border-border pb-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-5 h-5 text-nav-foreground mr-3">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                  </svg>
-                  <input
-                    type="text"
-                    placeholder="Search Grade One Goods..."
-                    className="flex-1 bg-transparent text-nav-foreground placeholder:text-nav-foreground/60 outline-none text-lg"
-                    autoFocus
-                  />
-                </div>
-              </div>
-
-              {/* Popular searches */}
-              <div>
-                <h3 className="text-nav-foreground text-sm font-light mb-4">Popular Searches</h3>
-                <div className="flex flex-wrap gap-3">
-                  {popularSearches.map((search, index) => (
-                    <button
-                      key={index}
-                      className="text-nav-foreground hover:text-nav-hover text-sm font-light py-2 px-4 border border-border rounded-full transition-colors duration-200 hover:border-nav-hover"
-                    >
-                      {search}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Mobile navigation menu */}
-      {isMobileMenuOpen && (
-        <div className="lg:hidden absolute top-full left-0 right-0 bg-nav border-b border-border z-50">
-          <div className="px-6 py-8">
-            <div className="space-y-6">
-              {navItems.map((item, index) => (
-                <div key={item.name}>
-                  <Link
-                    to={item.href}
-                    className="text-nav-foreground hover:text-nav-hover transition-colors duration-200 text-lg font-light block py-2"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    {item.name}
+                {navItems.find((item) => item.name === activeDropdown)?.images.map((image) => (
+                  <Link key={image.label} to={image.href} onClick={() => setActiveDropdown(null)} className="group relative block h-[280px] w-[400px] overflow-hidden">
+                    <img src={image.src} alt={image.alt} className="h-full w-full object-cover transition-opacity group-hover:opacity-90" />
+                    <div className="absolute bottom-2 left-2 flex items-center gap-1 bg-black/35 px-2 py-1 text-xs font-light text-white"><span>{image.label}</span><ArrowRight size={12} /></div>
                   </Link>
-                   <div className="mt-3 pl-4 space-y-2">
-                     {item.submenuItems.map((subItem, subIndex) => (
-                       <Link
-                         key={subIndex}
-                         to={getSubmenuHref(item.name, subItem)}
-                         className="text-nav-foreground/70 hover:text-nav-hover text-sm font-light block py-1"
-                         onClick={() => setIsMobileMenuOpen(false)}
-                       >
-                         {subItem}
-                       </Link>
-                     ))}
-                   </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isSearchOpen && (
+        <div className="absolute left-0 right-0 top-full z-50 border-b border-border bg-nav">
+          <div className="mx-auto max-w-2xl px-6 py-8">
+            <form onSubmit={submitSearch} className="mb-7 flex items-center gap-3 border-b border-border pb-2">
+              <Search className="h-5 w-5 shrink-0 text-nav-foreground" strokeWidth={1.5} />
+              <input aria-label="Search products" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search products and categories..." className="min-w-0 flex-1 bg-transparent text-lg text-nav-foreground outline-none placeholder:text-nav-foreground/60" autoFocus />
+              <button type="submit" className="text-sm underline underline-offset-4">Search</button>
+              <button type="button" onClick={() => setIsSearchOpen(false)} aria-label="Close search" className="p-1"><X size={18} /></button>
+            </form>
+            <h3 className="mb-4 text-sm font-light text-nav-foreground">Popular searches</h3>
+            <div className="flex flex-wrap gap-3">
+              {popularSearches.map((search) => <button key={search} type="button" onClick={() => runSearch(search)} className="rounded-full border border-border px-4 py-2 text-sm font-light text-nav-foreground transition-colors hover:border-nav-hover">{search}</button>)}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isMobileMenuOpen && (
+        <div className="absolute left-0 right-0 top-full z-50 max-h-[calc(100vh-6rem)] overflow-y-auto border-b border-border bg-nav lg:hidden">
+          <div className="space-y-6 px-6 py-8">
+            <div className="flex items-center justify-between border-b border-border pb-4"><span className="text-sm">Currency</span><CurrencySelector /></div>
+            <button type="button" className="flex items-center gap-2 text-sm" onClick={() => { setIsFavoritesOpen(true); setIsMobileMenuOpen(false); }}><Heart size={16} /> Your favorites</button>
+            {navItems.map((item) => (
+              <div key={item.name}>
+                <Link to={item.href} className="block py-2 text-lg font-light text-nav-foreground" onClick={() => setIsMobileMenuOpen(false)}>{item.name}</Link>
+                <div className="mt-3 space-y-2 pl-4">
+                  {item.submenuItems.map((subItem) => <Link key={subItem} to={getSubmenuHref(item.name, subItem)} className="block py-1 text-sm font-light text-nav-foreground/70" onClick={() => setIsMobileMenuOpen(false)}>{subItem}</Link>)}
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       )}
 
-      {/* Shopping Bag Component */}
-      <ShoppingBag
-        isOpen={isShoppingBagOpen}
-        onClose={() => setIsShoppingBagOpen(false)}
-        onViewFavorites={() => {
-          setIsShoppingBagOpen(false);
-          setOffCanvasType('favorites');
-        }}
-      />
-
-      {/* Favorites Off-canvas overlay */}
-      {offCanvasType === 'favorites' && (
-        <div className="fixed inset-0 z-50 h-screen">
-          {/* Backdrop */}
-          <div
-            className="absolute inset-0 bg-black/50 h-screen"
-            onClick={() => setOffCanvasType(null)}
-          />
-
-          {/* Off-canvas panel */}
-          <div className="absolute right-0 top-0 h-screen w-96 bg-background border-l border-border animate-slide-in-right flex flex-col">
-            {/* Header */}
-            <div className="flex items-center justify-between p-6 border-b border-border">
-              <h2 className="text-lg font-light text-foreground">Your Favorites</h2>
-              <button
-                onClick={() => setOffCanvasType(null)}
-                className="p-2 text-foreground hover:text-muted-foreground transition-colors"
-                aria-label="Close"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            {/* Content */}
-            <div className="p-6">
-              <p className="text-muted-foreground text-sm mb-6">
-                You haven't added any favorites yet. Browse our collection and click the heart icon to save items you love.
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
+      <ShoppingBag isOpen={isShoppingBagOpen} onClose={() => setIsShoppingBagOpen(false)} onViewFavorites={() => { setIsShoppingBagOpen(false); setIsFavoritesOpen(true); }} />
+      <FavoritesPanel isOpen={isFavoritesOpen} onClose={() => setIsFavoritesOpen(false)} />
     </nav>
   );
 };
