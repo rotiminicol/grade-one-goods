@@ -1,100 +1,45 @@
-import { useState } from "react";
-import { ArrowLeft, CheckCircle2, Minus, Plus, ShieldAlert, Trash2 } from "lucide-react";
-import { Link } from "react-router-dom";
-import Header from "../components/header/Header";
-import Footer from "../components/footer/Footer";
+import { useState, type FormEvent } from "react";
+import { ArrowLeft, CheckCircle2, Minus, Plus } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import Header from "@/components/header/Header";
+import Footer from "@/components/footer/Footer";
 import { Button } from "@/components/ui/button";
-import { formatIllustrativeEUR, getDemoProduct } from "@/data/products";
+import { getDiscountedPrice } from "@/data/products";
 import { useCart } from "@/context/CartContext";
+import { useStore, type Order } from "@/context/StoreContext";
+import { useCurrency } from "@/context/CurrencyContext";
+import { calculateOrderTotals } from "@/lib/order";
 
-const Checkout = () => {
-  const { items, updateQuantity, removeItem } = useCart();
-  const [showPreview, setShowPreview] = useState(false);
-  const validLines = items.flatMap((line) => {
-    const product = getDemoProduct(line.productId);
-    return product ? [{ line, product }] : [];
-  });
-  const subtotal = validLines.reduce((sum, { line, product }) => sum + product.priceEUR * line.quantity, 0);
-
-  return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Header />
-      <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-        <Link to="/category/shop" className="inline-flex items-center gap-2 text-xs text-muted-foreground transition hover:text-foreground"><ArrowLeft size={14} /> Continue browsing samples</Link>
-        <div className="mt-7 grid gap-8 lg:grid-cols-[1fr_360px] lg:gap-12">
-          <section>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#756c5d]">Frontend interaction preview</p>
-            <h1 className="mt-3 text-3xl font-medium tracking-[-0.04em] sm:text-4xl">Checkout preview</h1>
-            <div className="mt-5 flex gap-3 border border-[#d8d2c6] bg-[#f6f4ef] p-4 text-sm leading-6 text-[#514d45]">
-              <ShieldAlert size={18} className="mt-1 shrink-0" aria-hidden="true" />
-              <p>This is a frontend-only demo. Catalog content and EUR prices are illustrative; no order or payment will be submitted. Do not enter payment or personal details here.</p>
-            </div>
-            {showPreview ? (
-              <div className="mt-8 border border-border p-6 sm:p-8" role="status" aria-live="polite">
-                <CheckCircle2 size={28} strokeWidth={1.5} aria-hidden="true" />
-                <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Local screen preview</p>
-                <h2 className="mt-2 text-2xl font-medium">Example confirmation screen</h2>
-                <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">This is only a visual preview of a possible next screen. No order was created, confirmed, transmitted, or saved. Your shopping bag remains unchanged.</p>
-                <Button type="button" variant="outline" onClick={() => setShowPreview(false)} className="mt-6 h-11 rounded-none">Return to checkout preview</Button>
-              </div>
-            ) : (
-              <div className="mt-8">
-                <div className="flex items-end justify-between gap-3 border-b border-border pb-3">
-                  <h2 className="text-lg font-medium">Your shopping bag</h2>
-                  <span className="text-xs text-muted-foreground">{validLines.reduce((total, { line }) => total + line.quantity, 0)} illustrative item(s)</span>
-                </div>
-                {validLines.length === 0 ? (
-                  <div className="py-12 text-center">
-                    <p className="text-sm text-muted-foreground">Your shopping bag is empty. Add sample goods to explore the checkout preview.</p>
-                    <Button asChild variant="outline" className="mt-5 h-11 rounded-none"><Link to="/category/shop">Browse sample goods</Link></Button>
-                  </div>
-                ) : (
-                  <div className="divide-y divide-border">
-                    {validLines.map(({ line, product }) => (
-                      <article key={`${line.productId}-${line.option}`} className="flex gap-4 py-5">
-                        <div className="h-20 w-20 shrink-0 overflow-hidden bg-[#f0eee9] sm:h-24 sm:w-24"><img src={product.image} alt={`${product.name}, illustrative concept`} className="h-full w-full object-cover" /></div>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex justify-between gap-3">
-                            <div><p className="text-xs text-muted-foreground">{product.category}</p><h3 className="mt-1 text-sm font-medium">{product.name}</h3><p className="mt-1 text-xs text-muted-foreground">{line.option}</p></div>
-                            <p className="shrink-0 text-xs">{formatIllustrativeEUR(product.priceEUR)}</p>
-                          </div>
-                          <div className="mt-3 flex items-center justify-between gap-4">
-                            <div className="inline-flex h-8 items-center border border-border">
-                              <button type="button" onClick={() => updateQuantity(line.productId, line.option, line.quantity - 1)} className="flex h-full w-8 items-center justify-center transition hover:bg-muted" aria-label={`Decrease ${product.name} quantity`}><Minus size={13} /></button>
-                              <output className="min-w-9 border-x border-border px-2 text-center text-xs" aria-label="Quantity">{line.quantity}</output>
-                              <button type="button" onClick={() => updateQuantity(line.productId, line.option, line.quantity + 1)} className="flex h-full w-8 items-center justify-center transition hover:bg-muted" aria-label={`Increase ${product.name} quantity`}><Plus size={13} /></button>
-                            </div>
-                            <button type="button" onClick={() => removeItem(line.productId, line.option)} className="inline-flex items-center gap-1.5 text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"><Trash2 size={13} /> Remove</button>
-                          </div>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-          </section>
-          <aside className="h-fit border border-border p-5 sm:p-6">
-            <h2 className="text-lg font-medium">Demo summary</h2>
-            {validLines.length === 0 ? (
-              <p className="mt-4 text-sm leading-6 text-muted-foreground">Your illustrative subtotal will appear here after adding a sample item.</p>
-            ) : (
-              <>
-                <div className="mt-5 space-y-3 border-b border-border pb-5">
-                  {validLines.map(({ line, product }) => <div key={`${line.productId}-${line.option}`} className="flex justify-between gap-4 text-sm"><span className="text-muted-foreground">{product.name} × {line.quantity}</span><span className="shrink-0">{formatIllustrativeEUR(product.priceEUR * line.quantity)}</span></div>)}
-                </div>
-                <div className="flex justify-between gap-4 py-5 text-sm"><span className="font-medium">Illustrative subtotal</span><span className="font-medium">{formatIllustrativeEUR(subtotal)}</span></div>
-              </>
-            )}
-            <p className="text-xs leading-5 text-muted-foreground">EUR amounts are fictional placeholders. Shipping and taxes are not calculated or estimated.</p>
-            {!showPreview && validLines.length > 0 && <Button type="button" onClick={() => setShowPreview(true)} className="mt-5 h-12 w-full rounded-none" aria-label="Preview an example confirmation screen">Preview example confirmation screen</Button>}
-            <p className="mt-4 text-[11px] leading-5 text-muted-foreground">This control only switches the visible page state in your browser. It does not transmit, store, or confirm an order, accept payment, or collect checkout details.</p>
-          </aside>
-        </div>
-      </main>
-      <Footer />
-    </div>
-  );
-};
-
-export default Checkout;
+export default function Checkout() {
+  const { checkoutItems, updateQuantity, removeItem, completeCheckout, isBuyNow } = useCart();
+  const { products, currentUser, discounts, createOrder } = useStore();
+  const { formatPrice } = useCurrency();
+  const navigate = useNavigate();
+  const [step, setStep] = useState(1);
+  const [details, setDetails] = useState({ name: currentUser?.name ?? "", email: currentUser?.email ?? "", phone: currentUser?.phone ?? "", line1: currentUser?.addresses[0]?.line1 ?? "", city: currentUser?.addresses[0]?.city ?? "", region: currentUser?.addresses[0]?.region ?? "", postalCode: currentUser?.addresses[0]?.postalCode ?? "", country: currentUser?.addresses[0]?.country ?? "Nigeria" });
+  const [shippingMethod, setShippingMethod] = useState<"standard" | "express">("standard");
+  const [paymentMethod, setPaymentMethod] = useState("Card");
+  const [discountInput, setDiscountInput] = useState("");
+  const [discountCode, setDiscountCode] = useState("");
+  const [discountError, setDiscountError] = useState("");
+  const [order, setOrder] = useState<Order | null>(null);
+  const lines = checkoutItems.flatMap((line) => { const product = products.find((item) => item.id === line.productId); return product ? [{ ...line, name: product.name, image: product.image, unitPriceEUR: getDiscountedPrice(product) }] : []; });
+  const discount = discounts.find((item) => item.active && item.code === discountCode);
+  const totals = calculateOrderTotals(lines, discount?.percentage ?? 0, shippingMethod);
+  const submitDetails = (event: FormEvent) => { event.preventDefault(); setStep(2); };
+  const placeOrder = () => {
+    const created = createOrder({ customerId: currentUser?.id, customerName: details.name.trim(), email: details.email.trim().toLowerCase(), phone: details.phone, address: { line1: details.line1, city: details.city, region: details.region, postalCode: details.postalCode, country: details.country }, items: lines, ...totals, discountCode: discountCode || undefined, shippingMethod, paymentMethod });
+    setOrder(created); completeCheckout();
+  };
+  const field = "mt-2 h-12 w-full border border-border bg-background px-3 text-sm outline-none focus:ring-1 focus:ring-foreground";
+  if (order) return <div><Header /><main className="mx-auto max-w-3xl px-5 py-16 text-center"><CheckCircle2 className="mx-auto" size={44} strokeWidth={1.2} /><p className="mt-6 text-xs uppercase tracking-[0.2em] text-muted-foreground">Order recorded on this device</p><h1 className="mt-3 text-4xl font-light">Thank you, {order.customerName.split(" ")[0]}</h1><p className="mt-5 text-sm">Your order reference is <strong>{order.id}</strong>.</p><p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-muted-foreground">This order is saved locally for the complete shopping flow. No payment was taken, and nothing has been sent to the store.</p><div className="mt-8 divide-y border-y border-border text-left">{order.items.map((line) => <div key={`${line.productId}-${line.option}`} className="flex justify-between gap-4 py-4 text-sm"><span>{line.name} × {line.quantity}</span><span>{formatPrice(line.unitPriceEUR * line.quantity)}</span></div>)}<div className="flex justify-between py-5 font-medium"><span>Total</span><span>{formatPrice(order.totalEUR)}</span></div></div><div className="mt-8 flex flex-wrap justify-center gap-3"><Button onClick={() => navigate(`/account?tab=orders&order=${order.id}`)} className="rounded-none">View order history</Button><Button asChild variant="outline" className="rounded-none"><Link to="/about/returns">Request a return</Link></Button><Button asChild variant="outline" className="rounded-none"><Link to="/category/shop">Continue shopping</Link></Button></div></main><Footer /></div>;
+  return <div><Header /><main className="mx-auto max-w-6xl px-5 py-10"><Link to="/category/shop" className="inline-flex items-center gap-2 text-xs text-muted-foreground"><ArrowLeft size={14} /> Continue shopping</Link><div className="mt-6 flex items-center justify-between"><h1 className="text-4xl font-light">Checkout</h1><p className="text-xs text-muted-foreground">{isBuyNow ? "Buy now" : "Shopping bag"}</p></div>
+    <p className="mt-5 border border-border bg-secondary p-4 text-xs leading-6 text-muted-foreground">This front-end checkout saves orders on this device only. No payment is collected. Use test details; delivery prices below are planning estimates.</p>
+    {lines.length === 0 ? <div className="py-20 text-center"><h2 className="text-xl">Your bag is empty</h2><Button asChild className="mt-5 rounded-none"><Link to="/category/shop">Explore products</Link></Button></div> : <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_360px]">
+      <section><ol className="mb-8 flex gap-5 border-b border-border pb-4 text-sm"><li className={step === 1 ? "font-medium" : "text-muted-foreground"}>01 Contact & delivery</li><li className={step === 2 ? "font-medium" : "text-muted-foreground"}>02 Review & payment</li></ol>
+        {step === 1 ? <form onSubmit={submitDetails} className="space-y-6"><div><h2 className="text-xl">Contact information</h2>{!currentUser && <p className="mt-2 text-xs text-muted-foreground">You can check out as a guest. <Link to="/account?next=checkout" className="underline">Sign in</Link> to keep your orders together.</p>}</div><div className="grid gap-5 sm:grid-cols-2"><label className="text-sm">Full name<input required autoComplete="name" value={details.name} onChange={(e) => setDetails({ ...details, name: e.target.value })} className={field} /></label><label className="text-sm">Email address<input required type="email" autoComplete="email" value={details.email} onChange={(e) => setDetails({ ...details, email: e.target.value })} className={field} /></label><label className="text-sm">Phone number<input type="tel" autoComplete="tel" value={details.phone} onChange={(e) => setDetails({ ...details, phone: e.target.value })} className={field} /></label><label className="text-sm">Country<select value={details.country} onChange={(e) => setDetails({ ...details, country: e.target.value })} className={field}>{["Nigeria", "Cyprus", "United Kingdom", "United States", "Canada", "Germany", "France", "Ghana", "Kenya", "South Africa", "Australia", "Other"].map((country) => <option key={country}>{country}</option>)}</select></label><label className="text-sm sm:col-span-2">Street address<input required autoComplete="street-address" value={details.line1} onChange={(e) => setDetails({ ...details, line1: e.target.value })} className={field} /></label><label className="text-sm">City<input required autoComplete="address-level2" value={details.city} onChange={(e) => setDetails({ ...details, city: e.target.value })} className={field} /></label><label className="text-sm">State / region<input autoComplete="address-level1" value={details.region} onChange={(e) => setDetails({ ...details, region: e.target.value })} className={field} /></label><label className="text-sm">Postal code<input autoComplete="postal-code" value={details.postalCode} onChange={(e) => setDetails({ ...details, postalCode: e.target.value })} className={field} /></label></div><fieldset><legend className="mb-3 text-lg">Delivery preference</legend><label className="flex items-center justify-between border border-border p-4 text-sm"><span className="flex items-center gap-3"><input type="radio" checked={shippingMethod === "standard"} onChange={() => setShippingMethod("standard")} /> Standard delivery</span><span>{formatPrice(calculateOrderTotals(lines, discount?.percentage ?? 0, "standard").shippingEUR)}</span></label><label className="mt-3 flex items-center justify-between border border-border p-4 text-sm"><span className="flex items-center gap-3"><input type="radio" checked={shippingMethod === "express"} onChange={() => setShippingMethod("express")} /> Express delivery</span><span>{formatPrice(12.95)}</span></label></fieldset><Button type="submit" className="h-12 w-full rounded-none">Continue to review</Button></form> : <section className="space-y-6"><div className="border border-border p-5"><div className="flex justify-between"><h2 className="text-lg">Delivery details</h2><button onClick={() => setStep(1)} className="text-sm underline">Edit</button></div><p className="mt-4 text-sm leading-7">{details.name}<br />{details.email}<br />{details.line1}, {details.city}<br />{details.country}</p></div><fieldset><legend className="mb-3 text-lg">Payment preference</legend>{["Card", "Bank transfer", "Pay on delivery"].map((method) => <label key={method} className="mb-3 flex items-center gap-3 border border-border p-4 text-sm"><input type="radio" checked={paymentMethod === method} onChange={() => setPaymentMethod(method)} />{method}</label>)}<p className="text-xs leading-6 text-muted-foreground">Choose a preference only. Payment methods are not connected and no card or bank details are collected.</p></fieldset><label className="flex items-start gap-3 text-xs leading-6"><input type="checkbox" required form="place-order" className="mt-1" /><span>I understand this order is saved only on this device and does not create a paid purchase.</span></label><form id="place-order" onSubmit={(e) => { e.preventDefault(); placeOrder(); }}><Button type="submit" className="h-12 w-full rounded-none">Place order</Button></form></section>}
+      </section>
+      <aside className="h-fit border border-border p-5 lg:sticky lg:top-32"><h2 className="text-lg">Order summary</h2><div className="mt-5 divide-y border-b border-border">{lines.map((line) => <article key={`${line.productId}-${line.option}`} className="flex gap-3 py-4"><img src={line.image} alt={line.name} className="h-16 w-16 object-cover" /><div className="min-w-0 flex-1"><h3 className="text-xs font-medium">{line.name}</h3><p className="mt-1 text-[11px] text-muted-foreground">{line.option}</p><div className="mt-2 flex items-center justify-between gap-2"><div className="flex items-center border border-border"><button onClick={() => updateQuantity(line.productId, line.option, line.quantity - 1)} aria-label={`Decrease ${line.name} quantity`} className="p-1.5"><Minus size={12} /></button><span className="px-2 text-xs">{line.quantity}</span><button onClick={() => updateQuantity(line.productId, line.option, line.quantity + 1)} aria-label={`Increase ${line.name} quantity`} className="p-1.5"><Plus size={12} /></button></div><span className="text-xs">{formatPrice(line.unitPriceEUR * line.quantity)}</span></div><button onClick={() => removeItem(line.productId, line.option)} className="mt-2 text-[11px] text-muted-foreground underline">Remove</button></div></article>)}</div><form onSubmit={(e) => { e.preventDefault(); const code = discountInput.trim().toUpperCase(); if (!discounts.some((item) => item.active && item.code === code)) { setDiscountError("This code is not available."); return; } setDiscountCode(code); setDiscountError(""); }} className="mt-5 flex gap-2"><input aria-label="Discount code" placeholder="Discount code" value={discountInput} onChange={(e) => setDiscountInput(e.target.value)} className="h-10 min-w-0 flex-1 border border-border px-3 text-xs" /><Button type="submit" variant="outline" className="h-10 rounded-none text-xs">Apply</Button></form>{discountError && <p role="alert" className="mt-2 text-xs text-destructive">{discountError}</p>}{discountCode && <p className="mt-2 text-xs">{discountCode} applied <button onClick={() => setDiscountCode("")} className="underline">Remove</button></p>}<dl className="mt-5 space-y-3 text-sm"><div className="flex justify-between"><dt>Subtotal</dt><dd>{formatPrice(totals.subtotalEUR)}</dd></div>{totals.discountEUR > 0 && <div className="flex justify-between"><dt>Discount</dt><dd>−{formatPrice(totals.discountEUR)}</dd></div>}<div className="flex justify-between"><dt>Delivery estimate</dt><dd>{formatPrice(totals.shippingEUR)}</dd></div><div className="flex justify-between border-t border-border pt-4 font-medium"><dt>Total</dt><dd>{formatPrice(totals.totalEUR)}</dd></div></dl><p className="mt-4 text-[11px] leading-5 text-muted-foreground">Final delivery, taxes, and payment terms will be confirmed before the store accepts live purchases.</p></aside>
+    </div>}
+  </main><Footer /></div>;
+}
