@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import CurrencySelector from "@/components/header/CurrencySelector";
 import gogLogo from "@/assets/grade-one-goods-logo-black.png";
 
 const Footer = () => {
@@ -60,7 +61,10 @@ const Footer = () => {
           <p className="text-sm font-light text-foreground mb-1 md:mb-0">
             © {new Date().getFullYear()} Grade One Goods. All rights reserved.
           </p>
-          <div className="flex space-x-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+            <CurrencySelector />
+            <Link to="/account" className="text-sm font-light">My account</Link>
+            <Link to="/cms" className="text-sm font-light">Store admin</Link>
             <Link to="/privacy-policy" className="text-sm font-light text-foreground hover:text-foreground/70 transition-colors">Privacy Policy</Link>
             <Link to="/terms-of-service" className="text-sm font-light text-foreground hover:text-foreground/70 transition-colors">Terms of Service</Link>
             <button type="button" onClick={() => window.dispatchEvent(new Event("grade-one-goods:open-cookie-settings"))} className="text-sm font-light text-foreground hover:text-foreground/70 transition-colors">Cookie settings</button>

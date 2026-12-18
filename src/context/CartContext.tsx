@@ -14,6 +14,7 @@ type CartContextValue = {
   isBuyNow: boolean;
   addItem: (productId: string, option: string, quantity?: number) => void;
   updateQuantity: (productId: string, option: string, quantity: number) => void;
+  updateCheckoutQuantity: (productId: string, option: string, quantity: number) => void;
   removeItem: (productId: string, option: string) => void;
   clearCart: () => void;
   startBuyNow: (productId: string, option: string, quantity: number) => void;
@@ -86,8 +87,9 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     itemCount: items.reduce((total, line) => total + line.quantity, 0),
     isBuyNow: buyNowLine !== null,
     addItem,
-    updateQuantity: updateCheckoutQuantity,
-    removeItem: (productId, option) => updateCheckoutQuantity(productId, option, 0),
+    updateQuantity,
+    updateCheckoutQuantity,
+    removeItem: (productId, option) => updateQuantity(productId, option, 0),
     clearCart: () => setItems([]),
     startBuyNow: (productId, option, quantity) => setBuyNowLine({ productId, option, quantity }),
     beginCartCheckout: () => setBuyNowLine(null),
@@ -95,7 +97,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       if (buyNowLine) setBuyNowLine(null);
       else setItems([]);
     },
-  }), [items, buyNowLine, addItem, updateCheckoutQuantity]);
+  }), [items, buyNowLine, addItem, updateQuantity, updateCheckoutQuantity]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 };

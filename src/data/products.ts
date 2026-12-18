@@ -38,7 +38,7 @@ export const defaultProducts: Product[] = [
   },
   {
     id: "phone-accessory-concept",
-    name: "Phone Accessory Set",
+    name: "Phone Accessory",
     category: "Mobile phone accessories",
     categorySlug: "mobile-phone-accessories",
     description: "A practical selection of everyday mobile essentials presented in a simple, coordinated set.",
@@ -51,7 +51,7 @@ export const defaultProducts: Product[] = [
   },
   {
     id: "desk-accessory-concept",
-    name: "Desk Accessory Set",
+    name: "Desk Accessory",
     category: "Computer accessories",
     categorySlug: "computer-accessories",
     description: "Useful desktop pieces for a tidy, comfortable and productive everyday workspace.",

@@ -16,7 +16,7 @@ const categories = [
 
 const ProductCarousel = () => (
   <section className="w-full mb-16 px-6">
-    <p className="text-xs font-light text-muted-foreground mb-4">Opening catalogue in preparation. These images illustrate the categories; product selections and prices are not yet confirmed.</p>
+    <p className="text-xs font-light text-muted-foreground mb-4">Explore the everyday essentials that fit your life.</p>
     <Carousel opts={{ align: "start", loop: false }} className="w-full">
       <CarouselContent>
         {categories.map((category) => (

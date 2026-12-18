@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { useStore } from "@/context/StoreContext";
 import { Link, useParams } from "react-router-dom";
 import {
   ArrowRight,
@@ -63,10 +64,13 @@ function Callout({ title, text, sample = false }: NonNullable<InfoSection["callo
 
 function InfoForm({ kind }: { kind: "contact" | "wholesale" }) {
   const [confirmation, setConfirmation] = useState(false);
+  const { createMessage } = useStore();
   const isWholesale = kind === "wholesale";
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    createMessage({ kind, name: String(data.get("name")), email: String(data.get("email")), topic: String(data.get("topic") ?? "Wholesale enquiry"), message: String(data.get("message")), business: String(data.get("business") ?? ""), market: String(data.get("market") ?? ""), product: String(data.get("product") ?? ""), quantity: String(data.get("quantity") ?? "") });
     setConfirmation(true);
     event.currentTarget.reset();
   };
@@ -77,9 +81,9 @@ function InfoForm({ kind }: { kind: "contact" | "wholesale" }) {
   return (
     <section aria-labelledby="enquiry-form-title" className="border border-border bg-secondary/40 p-5 sm:p-8">
       <div className="mb-7 max-w-xl">
-        <p className="mb-2 text-xs uppercase tracking-[0.18em] text-muted-foreground">Frontend form demonstration</p>
+        <p className="mb-2 text-xs uppercase tracking-[0.18em] text-muted-foreground">Business enquiries</p>
         <h2 id="enquiry-form-title" className="text-2xl font-light sm:text-3xl">{isWholesale ? "Share your enquiry" : "Send a message"}</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{isWholesale ? "Use this preview form to see the planned enquiry flow. No request is transmitted or retained." : "This form is for preview interaction only. No message is transmitted or retained."}</p>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{isWholesale ? "Tell us what your business needs. Your enquiry is recorded in the local CMS on this device." : "Your message is recorded in the local CMS on this device."}</p>
       </div>
       <form onSubmit={handleSubmit} className="space-y-5">
         <div className="grid gap-5 sm:grid-cols-2">
@@ -94,11 +98,11 @@ function InfoForm({ kind }: { kind: "contact" | "wholesale" }) {
           {!isWholesale && <label className={labelClass}>Topic<input className={fieldClass} name="topic" required maxLength={120} placeholder="What is your question about?" /></label>}
         </div>
         <label className={`${labelClass} block`}>{isWholesale ? "Additional details" : "Your message"}<textarea className={`${fieldClass} min-h-32 resize-y`} name="message" required maxLength={2000} placeholder="Add a little more context…" /></label>
-        <p className="text-xs leading-relaxed text-muted-foreground">Demo only: information entered here is not sent to Grade One Goods, stored, or used for follow-up.</p>
+        <p className="text-xs leading-relaxed text-muted-foreground">Frontend-only: enquiries stay on this device and are not emailed or sent to the store. Use test details.</p>
         <button type="submit" className="inline-flex min-h-12 items-center gap-3 bg-foreground px-5 py-3 text-sm text-background transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2">
-          {isWholesale ? "Preview enquiry" : "Preview message"}<Send size={15} strokeWidth={1.5} aria-hidden="true" />
+          {isWholesale ? "Submit enquiry" : "Send message"}<Send size={15} strokeWidth={1.5} aria-hidden="true" />
         </button>
-        {confirmation && <div role="status" className="flex items-start gap-2 border border-border bg-background p-4 text-sm leading-relaxed text-foreground"><Check size={17} className="mt-0.5 shrink-0" aria-hidden="true" /><span><strong className="font-normal">Frontend demo complete.</strong> No message was sent or stored.</span></div>}
+        {confirmation && <div role="status" className="flex items-start gap-2 border border-border bg-background p-4 text-sm leading-relaxed text-foreground"><Check size={17} className="mt-0.5 shrink-0" aria-hidden="true" /><span><strong className="font-normal">Enquiry recorded.</strong> Saved in the CMS on this device. No email was sent.</span></div>}
       </form>
     </section>
   );
@@ -211,7 +215,7 @@ export default function InfoPage() {
             {config.form && <div className="border-t border-border py-12 sm:py-16"><InfoForm kind={config.form} /></div>}
             {config.faqs && <div className="py-12 sm:py-16"><FAQList faqs={config.faqs} /></div>}
             <RelatedPages slugs={config.related} />
-            <p className="border-t border-border py-5 text-xs leading-relaxed text-muted-foreground">Frontend preview — informational content only. No orders or payments are accepted here.</p>
+            <p className="border-t border-border py-5 text-xs leading-relaxed text-muted-foreground">Business, shipping, and legal arrangements remain subject to client approval before live purchases begin.</p>
           </div>
           <aside className="hidden lg:block">
             <div className="sticky top-36 border-l border-border py-12 pl-6">
