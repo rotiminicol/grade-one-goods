@@ -87,9 +87,9 @@ export const INFO_PAGE_CONFIG: Record<InfoPageSlug, InfoPageConfig> = {
       },
     ],
     faqs: [
-      { question: "Can I place an order from this page?", answer: "No. This informational page is part of a frontend preview and does not accept orders or payments." },
+      { question: "Can I place an order from this page?", answer: "Use the Shop pages to choose products and check out. Orders created during the frontend phase are saved on this device only; no payment is collected." },
       { question: "Where can I find delivery charges or timings?", answer: "Market-specific shipping charges and delivery estimates have not been approved. The Shipping page shows the kind of information that should be added once those details are confirmed." },
-      { question: "How can I ask a question?", answer: "The Contact Us form demonstrates the intended experience only. It does not send or store messages." },
+      { question: "How can I ask a question?", answer: "Use the Contact Us form to record a message on this device. It will appear in the local CMS; no email is sent during the frontend phase." },
     ],
     related: ["product-standards", "shipping", "returns", "contact-us"],
   },
@@ -190,7 +190,7 @@ export const INFO_PAGE_CONFIG: Record<InfoPageSlug, InfoPageConfig> = {
     title: "Contact Us",
     eyebrow: "Questions & enquiries",
     subtitle: "A straightforward place to begin a conversation about products, orders or working together.",
-    lead: "Official customer-support contact details have not been provided. This preview includes a form demonstration only and offers no live message channel.",
+    lead: "Official customer-support contact details have not been provided. During the frontend phase, the form records enquiries on this device and makes them available in the local CMS; no email is sent.",
     sections: [
       {
         title: "How we can help",

@@ -9,8 +9,8 @@ export default function ContentBridge() {
   const { textOverrides, imageOverrides } = useStore();
   useEffect(() => {
     if (pathname.startsWith("/cms")) return;
-    const originals = new WeakMap<Node, string>();
-    const imageOriginals = new WeakMap<HTMLImageElement, string>();
+    const originals = new WeakMap<Node, { original: string; lastApplied: string }>();
+    const imageOriginals = new WeakMap<HTMLImageElement, { original: string; lastApplied: string }>();
     let timer: ReturnType<typeof setTimeout>;
     const scan = () => {
       const fields = new Map<string, PageContentField>();
@@ -21,21 +21,31 @@ export default function ContentBridge() {
       while ((node = walker.nextNode())) {
         const parent = node.parentElement;
         if (!parent || parent.closest("script,style,input,textarea,select,[data-no-content-edit],.sr-only") || !parent.getClientRects().length) continue;
-        const original = originals.get(node) ?? node.textContent ?? "";
-        originals.set(node, original);
-        if (original.trim().length < 2) continue;
-        const key = `${pathname}:text:${original.trim()}`;
-        const value = textOverrides[key] ?? original.trim();
-        if (node.textContent?.trim() !== value) node.textContent = value;
-        fields.set(key, { key, kind: "text", original: original.trim(), value });
+        const current = node.textContent?.trim() ?? "";
+        const previous = originals.get(node);
+        const original = previous && current === previous.lastApplied ? previous.original : current;
+        if (original.length < 2) {
+          originals.set(node, { original, lastApplied: current });
+          continue;
+        }
+        const key = `${pathname}:text:${original}`;
+        const value = textOverrides[key] ?? original;
+        if (current !== value) node.textContent = value;
+        originals.set(node, { original, lastApplied: value });
+        fields.set(key, { key, kind: "text", original, value });
       }
       root.querySelectorAll<HTMLImageElement>("img").forEach((image) => {
-        const original = imageOriginals.get(image) ?? image.getAttribute("src") ?? "";
-        imageOriginals.set(image, original);
-        if (!original) return;
+        const current = image.getAttribute("src") ?? "";
+        const previous = imageOriginals.get(image);
+        const original = previous && current === previous.lastApplied ? previous.original : current;
+        if (!original) {
+          imageOriginals.set(image, { original, lastApplied: current });
+          return;
+        }
         const key = `${pathname}:image:${original}`;
         const value = imageOverrides[key] ?? original;
-        if (image.getAttribute("src") !== value) image.setAttribute("src", value);
+        if (current !== value) image.setAttribute("src", value);
+        imageOriginals.set(image, { original, lastApplied: value });
         fields.set(key, { key, kind: "image", original, value });
       });
       if (window.parent !== window && new URLSearchParams(window.location.search).has("cms-editor")) {
